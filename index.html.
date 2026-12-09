@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1b">
+<title>Dhankuta Top Up Center — Game Credits</title>
+<style>
+:root{--bg:#090d1b;--panel:#11182b;--panel2:#151f36;--text:#f5f7ff;--muted:#9ba8c4;--cyan:#54e6ff;--purple:#9b7bff;--line:#27324d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#20204a 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#090d1beF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:1px;font-size:1.2rem}.brand b{color:var(--cyan)}nav{display:flex;gap:25px;color:var(--muted);font-size:.94rem}nav a:hover{color:var(--cyan)}
+.btn{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(110deg,var(--cyan),#8c9dff);color:#07101e;font-weight:800;cursor:pointer;display:inline-block}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.hero{padding:76px 0 58px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:42px}.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.75rem}.hero h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.02;margin:15px 0}.gradient{background:linear-gradient(90deg,var(--cyan),#b69aff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:1.08rem;line-height:1.7;max-width:550px}.hero-art{min-height:300px;border:1px solid #394568;border-radius:28px;background:linear-gradient(145deg,#1b2a4b,#271c4a 55%,#102b42);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 25px 80px #0008}.orb{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#65e9ff 18%,#7764ff 48%,#1a2255 70%);box-shadow:0 0 70px #58dfff99;display:grid;place-items:center;font-size:4.5rem}.floating{position:absolute;background:#0b1325dd;border:1px solid #455477;border-radius:14px;padding:12px 16px;font-weight:800}.f1{top:25px;left:22px}.f2{right:20px;bottom:25px}
+section{padding:35px 0 55px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.section-head h2{font-size:2rem;margin:7px 0}.muted{color:var(--muted)}.games{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.game{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;cursor:pointer;transition:.2s}.game:hover,.game.active{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 12px 35px #54e6ff12}.game .emoji{font-size:2.4rem}.game h3{margin:13px 0 5px}.game small{color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.product{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.product strong{font-size:1.15rem}.price{font-size:1.4rem;font-weight:900;color:var(--cyan);margin:10px 0}.product button{width:100%}
+.order-layout{display:grid;grid-template-columns:1fr .8fr;gap:20px}.box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}.box h3{margin-top:0}.field{margin:15px 0}.field label{display:block;color:#c8d2e8;font-size:.9rem;margin-bottom:7px}.field input,.field select{width:100%;padding:13px 14px;border-radius:11px;border:1px solid #34415f;background:#0b1222;color:white;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}.notice{background:#10283a;border:1px solid #24516a;color:#bdefff;padding:13px;border-radius:12px;font-size:.88rem;line-height:1.5}.summary{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted)}.summary b{color:white}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{padding:18px;border-radius:15px;background:var(--panel2);border:1px solid var(--line)}.step span{color:var(--cyan);font-size:1.4rem;font-weight:900}.step h3{margin:8px 0}.step p{color:var(--muted);font-size:.9rem;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.88rem}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e3fbff;color:#07101e;padding:13px 18px;border-radius:12px;font-weight:800;transition:.25s;z-index:10;max-width:90%;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{min-height:240px}.games{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.order-layout{grid-template-columns:1fr}nav{gap:12px;font-size:.82rem}}
+@media(max-width:520px){.nav{height:auto;padding:16px 0;align-items:flex-start}.nav nav{display:none}.hero h1{font-size:2.8rem}.products{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">DHANKUTA <b>TOP UP CENTER</b></a><nav><a href="#games">Games</a><a href="#deals">Top-ups</a><a href="#order">How to order</a></nav><a class="btn" href="#order">Top up now</a></div></header>
+<main>
+<div class="wrap hero">
+ <div><div class="eyebrow">Your game. Your next level.</div><h1>Power up your<br><span class="gradient">gameplay.</span></h1><p>Get your favourite game credits in one simple place. Choose a game, select a package and submit your order request.</p><a class="btn" href="#games">Explore top-ups →</a></div>
+ <div class="hero-art"><div class="floating f1">⚡ FAST ORDER</div><div class="orb">🎮</div><div class="floating f2">LEVEL UP • PLAY ON</div></div>
+</div>
+<section id="games"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Choose your game</div><h2>Popular games</h2></div><span class="muted">Select a game to view packages</span></div>
+<div class="games">
+ <div class="game active" data-game="Free Fire"><div class="emoji">🔥</div><h3>Free Fire</h3><small>Diamonds</small></div>
+ <div class="game" data-game="PUBG Mobile"><div class="emoji">🎯</div><h3>PUBG Mobile</h3><small>UC</small></div>
+ <div class="game" data-game="Mobile Legends"><div class="emoji">⚔️</div><h3>Mobile Legends</h3><small>Diamonds</small></div>
+ <div class="game" data-game="Roblox"><div class="emoji">🧱</div><h3>Roblox</h3><small>Robux</small></div>
+ <div class="game" data-game="TikTok Coins"><div class="emoji">🎵</div><h3>TikTok</h3><small>Coins</small></div>
+</div></div></section>
+<section id="deals"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Simple packages</div><h2 id="product-title">Free Fire top-ups</h2></div><span class="muted">Demo prices in NPR</span></div><div class="products" id="products"></div></div></section>
+<section id="order"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Place an order request</div><h2>Ready to top up?</h2></div></div>
+<div class="order-layout"><form class="box" id="order-form"><h3>Player details</h3>
+ <div class="field"><label for="game">Game</label><select id="game"><option>Free Fire</option><option>PUBG Mobile</option><option>Mobile Legends</option><option>Roblox</option><option>TikTok Coins</option></select></div>
+ <div class="field"><label for="package">Package</label><select id="package"></select></div>
+ <div class="field"><label for="uid">Player ID / UID</label><input id="uid" required maxlength="40" placeholder="Enter your in-game player ID"></div>
+ <div class="field"><label for="payment">Preferred payment method</label><select id="payment"><option>eSewa</option><option>Khalti</option><option>Bank transfer</option><option>Cash / in-person</option></select></div>
+ <button class="btn" type="submit">Submit order request</button>
+ <p class="muted" style="font-size:.8rem">Demo only: this form does not process payments or send orders to a server.</p>
+</form>
+<div class="box"><h3>Order summary</h3><div class="summary"><span>Selected game</span><b id="sum-game">Free Fire</b></div><div class="summary"><span>Package</span><b id="sum-package">100 Diamonds</b></div><div class="summary"><span>Demo price</span><b id="sum-price">NPR 120</b></div><div class="notice" style="margin-top:20px">🔒 Never share your game password or one-time verification code. A top-up request should only need the required player ID.</div><p class="muted" style="line-height:1.6;font-size:.9rem">Before launching, replace demo prices with your real prices, connect a secure order backend, and configure your verified payment provider.</p></div>
+</div></div></section>
+<section><div class="wrap"><div class="section-head"><div><div class="eyebrow">Quick and easy</div><h2>How it works</h2></div></div><div class="steps"><div class="step"><span>01</span><h3>Choose a game</h3><p>Select the game and the credit package you want.</p></div><div class="step"><span>02</span><h3>Enter your UID</h3><p>Provide your player ID and a contact number for order updates.</p></div><div class="step"><span>03</span><h3>Confirm safely</h3><p>Follow the shop's verified payment instructions and keep your receipt.</p></div></div></div></section>
+</main>
+<footer><div class="wrap footer-row"><span>© 2026 Dhankuta Top Up Center. All rights reserved.</span><span>Independent top-up store concept • Not affiliated with game publishers.</span></div></footer>
+<div id="toast" role="status"></div>
+<script>
+const catalog={
+ "Free Fire":[["100 Diamonds",120],["310 Diamonds",350],["520 Diamonds",580]],
+ "PUBG Mobile":[["60 UC",130],["325 UC",650],["660 UC",1290]],
+ "Mobile Legends":[["86 Diamonds",150],["172 Diamonds",290],["257 Diamonds",430]],
+ "Roblox":[["400 Robux",650],["800 Robux",1250],["1700 Robux",2500]],
+ "TikTok Coins":[["70 Coins",115],["350 Coins",560],["700 Coins",1120]]
+};
+let selected="Free Fire";
+const $=id=>document.getElementById(id);
+function showToast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function render(){
+ $("product-title").textContent=selected+" top-ups";
+ $("game").value=selected;
+ $("products").innerHTML=catalog[selected].map((p,i)=>`<div class="product"><strong>${p[0]}</strong><div class="price">NPR ${p[1].toLocaleString("en-IN")}</div><button class="btn" type="button" onclick="choosePackage(${i})">Select package</button></div>`).join("");
+ $("package").innerHTML=catalog[selected].map((p,i)=>`<option value="${i}">${p[0]} — NPR ${p[1].toLocaleString("en-IN")}</option>`).join("");
+ updateSummary();
+}
+function choosePackage(i){$("package").value=String(i);updateSummary();$("order").scrollIntoView({behavior:"smooth"});showToast("Package selected");}
+function updateSummary(){const p=catalog[selected][Number($("package").value)||0];$("sum-game").textContent=selected;$("sum-package").textContent=p[0];$("sum-price").textContent="NPR "+p[1].toLocaleString("en-IN")}
+document.querySelectorAll(".game").forEach(el=>el.addEventListener("click",()=>{selected=el.dataset.game;document.querySelectorAll(".game").forEach(x=>x.classList.toggle("active",x===el));render()}));
+$("game").addEventListener("change",e=>{selected=e.target.value;document.querySelectorAll(".game").forEach(x=>x.classList.toggle("active",x.dataset.game===selected));render()});
+$("package").addEventListener("change",updateSummary);
+$("order-form").addEventListener("submit",e=>{e.preventDefault();if(!$("uid").value.trim())return;showToast("Demo request ready — connect a backend to receive orders.");});
+render();
+</script>
+</body></html>
