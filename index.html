@@ -43,7 +43,6 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
  <div class="field"><label for="game">Game</label><select id="game"><option>Free Fire</option><option>PUBG Mobile</option><option>Mobile Legends</option><option>Roblox</option><option>TikTok Coins</option></select></div>
  <div class="field"><label for="package">Package</label><select id="package"></select></div>
  <div class="field"><label for="uid">Player ID / UID</label><input id="uid" required maxlength="40" placeholder="Enter your in-game player ID"></div>
- <div class="field"><label for="contact">Contact number</label><input id="contact" required inputmode="tel" maxlength="20" placeholder="Your phone number"></div>
  <div class="field"><label for="payment">Preferred payment method</label><select id="payment"><option>eSewa</option><option>Khalti</option><option>Bank transfer</option><option>Cash / in-person</option></select></div>
  <button class="btn" type="submit">Submit order request</button>
  <p class="muted" style="font-size:.8rem">Demo only: this form does not process payments or send orders to a server.</p>
@@ -77,7 +76,7 @@ function updateSummary(){const p=catalog[selected][Number($("package").value)||0
 document.querySelectorAll(".game").forEach(el=>el.addEventListener("click",()=>{selected=el.dataset.game;document.querySelectorAll(".game").forEach(x=>x.classList.toggle("active",x===el));render()}));
 $("game").addEventListener("change",e=>{selected=e.target.value;document.querySelectorAll(".game").forEach(x=>x.classList.toggle("active",x.dataset.game===selected));render()});
 $("package").addEventListener("change",updateSummary);
-$("order-form").addEventListener("submit",e=>{e.preventDefault();if(!$("uid").value.trim()||!$("contact").value.trim())return;showToast("Demo request ready — connect a backend to receive orders.");});
+$("order-form").addEventListener("submit",e=>{e.preventDefault();if(!$("uid").value.trim())return;showToast("Demo request ready — connect a backend to receive orders.");});
 render();
 </script>
 </body></html>
