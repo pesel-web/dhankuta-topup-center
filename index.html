@@ -44,13 +44,21 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
  <div class="field"><label for="package">Package</label><select id="package"></select></div>
  <div class="field"><label for="uid">Player ID / UID</label><input id="uid" required maxlength="40" placeholder="Enter your in-game player ID"></div>
  <div class="field"><label for="payment">Preferred payment method</label><select id="payment"><option>eSewa</option><option>Khalti</option><option>Bank transfer</option><option>Cash / in-person</option></select></div>
- <button class="btn" type="submit">Submit order request</button>
- <p class="muted" style="font-size:.8rem">Demo only: this form does not process payments or send orders to a server.</p>
+ <button class="btn" type="submit">Send order on WhatsApp</button>
+ <p class="muted" style="font-size:.8rem">Your order details will open in WhatsApp for you to send. Payment is confirmed separately.</p>
 </form>
 <div class="box"><h3>Order summary</h3><div class="summary"><span>Selected game</span><b id="sum-game">Free Fire</b></div><div class="summary"><span>Package</span><b id="sum-package">100 Diamonds</b></div><div class="summary"><span>Demo price</span><b id="sum-price">NPR 120</b></div><div class="notice" style="margin-top:20px">🔒 Never share your game password or one-time verification code. A top-up request should only need the required player ID.</div><p class="muted" style="line-height:1.6;font-size:.9rem">Before launching, replace demo prices with your real prices, connect a secure order backend, and configure your verified payment provider.</p></div>
 </div></div></section>
 <section><div class="wrap"><div class="section-head"><div><div class="eyebrow">Quick and easy</div><h2>How it works</h2></div></div><div class="steps"><div class="step"><span>01</span><h3>Choose a game</h3><p>Select the game and the credit package you want.</p></div><div class="step"><span>02</span><h3>Enter your UID</h3><p>Provide your player ID and a contact number for order updates.</p></div><div class="step"><span>03</span><h3>Confirm safely</h3><p>Follow the shop's verified payment instructions and keep your receipt.</p></div></div></div></section>
 </main>
+
+<section id="contact"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Get in touch</div><h2>Contact us</h2></div></div>
+<div class="box">
+  <p class="muted">For orders and support, contact Dhankuta Top Up Center:</p>
+  <p><strong>WhatsApp:</strong> <a class="btn" href="https://wa.me/9779827340582" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+  <p><strong>Facebook:</strong> <a href="https://www.facebook.com/profile.php?id=100042212351568" target="_blank" rel="noopener">Visit our Facebook page</a></p>
+</div></div></section>
+
 <footer><div class="wrap footer-row"><span>© 2026 Dhankuta Top Up Center. All rights reserved.</span><span>Independent top-up store concept • Not affiliated with game publishers.</span></div></footer>
 <div id="toast" role="status"></div>
 <script>
@@ -58,6 +66,42 @@ const catalog={
  "Free Fire":[["100 Diamonds",120],["310 Diamonds",350],["520 Diamonds",580]],
  "PUBG Mobile":[["60 UC",130],["325 UC",650],["660 UC",1290]],
  "Mobile Legends":[["86 Diamonds",150],["172 Diamonds",290],["257 Diamonds",430]],
+ "Roblox":[["400 Robux",650],["800 Robux",1250],["1700 Robux",2500]],
+ "TikTok Coins":[["70 Coins",115],["350 Coins",560],["700 Coins",1120]]
+};
+let selected="Free Fire";
+const $=id=>document.getElementById(id);
+function showToast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function render(){
+ $("product-title").textContent=selected+" top-ups";
+ $("game").value=selected;
+ $("products").innerHTML=catalog[selected].map((p,i)=>`<div class="product"><strong>${p[0]}</strong><div class="price">NPR ${p[1].toLocaleString("en-IN")}</div><button class="btn" type="button" onclick="choosePackage(${i})">Select package</button></div>`).join("");
+ $("package").innerHTML=catalog[selected].map((p,i)=>`<option value="${i}">${p[0]} — NPR ${p[1].toLocaleString("en-IN")}</option>`).join("");
+ updateSummary();
+}
+function choosePackage(i){$("package").value=String(i);updateSummary();$("order").scrollIntoView({behavior:"smooth"});showToast("Package selected");}
+function updateSummary(){const p=catalog[selected][Number($("package").value)||0];$("sum-game").textContent=selected;$("sum-package").textContent=p[0];$("sum-price").textContent="NPR "+p[1].toLocaleString("en-IN")}
+document.querySelectorAll(".game").forEach(el=>el.addEventListener("click",()=>{selected=el.dataset.game;document.querySelectorAll(".game").forEach(x=>x.classList.toggle("active",x===el));render()}));
+$("game").addEventListener("change",e=>{selected=e.target.value;document.querySelectorAll(".game").forEach(x=>x.classList.toggle("active",x.dataset.game===selected));render()});
+$("package").addEventListener("change",updateSummary);
+$("order-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const uid=$("uid").value.trim();
+  if(!uid){showToast("Please enter your Player ID / UID.");return;}
+  const pkg=catalog[selected][Number($("package").value)||0];
+  const message=[
+    "Hello Dhankuta Top Up Center, I want to place an order.",
+    "Game: "+selected,
+    "Package: "+pkg[0],
+    "Price: NPR "+pkg[1],
+    "Player ID / UID: "+uid,
+    "Preferred payment: "+$("payment").value
+  ].join("\\n");
+  window.open("https://wa.me/9779827340582?text="+encodeURIComponent(message),"_blank");
+});
+render();
+</script>
+</body></html>onds",290],["257 Diamonds",430]],
  "Roblox":[["400 Robux",650],["800 Robux",1250],["1700 Robux",2500]],
  "TikTok Coins":[["70 Coins",115],["350 Coins",560],["700 Coins",1120]]
 };
