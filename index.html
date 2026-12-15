@@ -101,26 +101,4 @@ $("order-form").addEventListener("submit",e=>{
 });
 render();
 </script>
-</body></html>onds",290],["257 Diamonds",430]],
- "Roblox":[["400 Robux",650],["800 Robux",1250],["1700 Robux",2500]],
- "TikTok Coins":[["70 Coins",115],["350 Coins",560],["700 Coins",1120]]
-};
-let selected="Free Fire";
-const $=id=>document.getElementById(id);
-function showToast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
-function render(){
- $("product-title").textContent=selected+" top-ups";
- $("game").value=selected;
- $("products").innerHTML=catalog[selected].map((p,i)=>`<div class="product"><strong>${p[0]}</strong><div class="price">NPR ${p[1].toLocaleString("en-IN")}</div><button class="btn" type="button" onclick="choosePackage(${i})">Select package</button></div>`).join("");
- $("package").innerHTML=catalog[selected].map((p,i)=>`<option value="${i}">${p[0]} — NPR ${p[1].toLocaleString("en-IN")}</option>`).join("");
- updateSummary();
-}
-function choosePackage(i){$("package").value=String(i);updateSummary();$("order").scrollIntoView({behavior:"smooth"});showToast("Package selected");}
-function updateSummary(){const p=catalog[selected][Number($("package").value)||0];$("sum-game").textContent=selected;$("sum-package").textContent=p[0];$("sum-price").textContent="NPR "+p[1].toLocaleString("en-IN")}
-document.querySelectorAll(".game").forEach(el=>el.addEventListener("click",()=>{selected=el.dataset.game;document.querySelectorAll(".game").forEach(x=>x.classList.toggle("active",x===el));render()}));
-$("game").addEventListener("change",e=>{selected=e.target.value;document.querySelectorAll(".game").forEach(x=>x.classList.toggle("active",x.dataset.game===selected));render()});
-$("package").addEventListener("change",updateSummary);
-$("order-form").addEventListener("submit",e=>{e.preventDefault();if(!$("uid").value.trim())return;showToast("Demo request ready — connect a backend to receive orders.");});
-render();
-</script>
 </body></html>
